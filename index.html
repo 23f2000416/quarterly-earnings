@@ -2,259 +2,104 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Quarterly Earnings — Interactive Report</title>
+  <title>Quarterly Earnings Report - RevealJS</title>
 
-  <!-- Reveal.js core CSS (CDN) -->
+  <!-- Reveal core CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/theme/white.css" id="theme">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/theme/white.css">
 
-  <!-- Highlight.js for code highlighting -->
+  <!-- Syntax Highlighting -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/default.min.css">
 
-  <!-- KaTeX for math (RevealMath plugin uses KaTeX) -->
+  <!-- KaTeX for math -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <style>
-    /* small custom styling */
-    .chart { height: 360px; margin: 10px auto; max-width: 900px; }
-    .email { font-size: 0.9rem; opacity: 0.9; }
-    .company { font-weight: 700; letter-spacing: 0.6px; }
-    pre code.hljs { font-size: 0.9rem; }
-  </style>
 </head>
+
 <body>
   <div class="reveal">
     <div class="slides">
 
-      <!-- Title slide -->
+      <!-- Title -->
       <section>
-        <h1 class="company">Quarterly Earnings Report</h1>
-        <p>Interactive technical presentation — Q3 Results</p>
-        <p class="email">Contact: <a href="mailto:23f2000416@ds.study.iitm.ac.in">23f2000416@ds.study.iitm.ac.in</a></p>
-        <aside class="notes">
-          Welcome slide. Introduce yourself and note that stakeholders can view the interactive charts and speaker notes later.
-        </aside>
+        <h1>Quarterly Earnings Presentation</h1>
+        <p>Email: 23f2000416@ds.study.iitm.ac.in</p>
       </section>
 
-      <!-- Markdown slide (uses data-markdown) -->
+      <!-- Markdown Slide -->
       <section data-markdown>
         <textarea data-template>
-## Executive Summary
+## Summary (Markdown Slide)
 
-- Revenue up **8.3%** QoQ.  
-- Operating margin improved due to cost efficiencies.
-- Guidance raised for next quarter.
+- Revenue ↑ 8.3%
+- Costs ↓ due to automation
+- Cash flow strong
 
----
-
-## Highlights
-
-- Product A outperformed expectations.
-- Cost savings from automation initiatives.
-- Cash flow remains strong.
         </textarea>
       </section>
 
-      <!-- Fragment animation slide -->
+      <!-- Fragment Animation -->
       <section>
-        <h2>Key Drivers (animated)</h2>
+        <h2>Key Highlights</h2>
         <ul>
-          <li class="fragment">Increased net new customers</li>
-          <li class="fragment">Higher ARPU (average revenue per user)</li>
-          <li class="fragment fade-up">Operational cost reductions</li>
+          <li class="fragment">New customer growth</li>
+          <li class="fragment">Improved ARPU</li>
+          <li class="fragment fade-in-then-out">Cost reductions</li>
         </ul>
         <aside class="notes">
-          Walk through each driver — use the fragments to reveal one at a time to keep focus.
+          Speak through each point slowly.
         </aside>
       </section>
 
-      <!-- Code sample with syntax highlighting -->
+      <!-- Code Slide -->
       <section>
-        <h2>Data extraction example (Python)</h2>
+        <h2>Financial Processing Code</h2>
         <pre><code class="python">
-# sample: compute quarterly revenue growth
 import pandas as pd
 
-df = pd.read_csv("financials.csv", parse_dates=["date"])
-q = df.resample("Q", on="date").sum()
-q['revenue_growth'] = q['revenue'].pct_change() * 100
-print(q.tail())
+df = pd.read_csv("financials.csv")
+df['growth'] = df['revenue'].pct_change() * 100
+print(df.tail())
         </code></pre>
-        <aside class="notes">
-          Explain this snippet: how the quarterly aggregation and pct_change() produce growth %.
-        </aside>
       </section>
 
-      <!-- Math / finance formula -->
+      <!-- Math Slide -->
       <section>
-        <h2>Valuation — Discounted Cash Flow (simplified)</h2>
-        <p>
-          Present value of forecasted cash flows:
-        </p>
-        <p>
-          \[
-            PV = \sum_{t=1}^{N} \frac{FCF_t}{(1 + r)^t} + \frac{TV}{(1+r)^N}
-          \]
-        </p>
-        <p>
-          where \(TV = \dfrac{FCF_{N+1}}{r - g}\).
-        </p>
+        <h2>DCF Formula</h2>
+        \[
+          PV = \sum_{t=1}^{N} \frac{FCF_t}{(1+r)^t}
+        \]
         <aside class="notes">
-          Mention assumptions: discount rate r, terminal growth g. Keep the math light for executive audience.
-        </aside>
-      </section>
-
-      <!-- Live-ish chart placeholder (D3 or simple canvas) -->
-      <section id="chart-slide">
-        <h2>Revenue Trend (interactive)</h2>
-        <div id="chart" class="chart" aria-label="Revenue chart">Loading chart…</div>
-
-        <!-- small script to draw a simple interactive svg chart (no external data) -->
-        <script>
-          // small inline chart drawn when this slide is shown
-          function drawMiniChart() {
-            const container = document.getElementById('chart');
-            if (!container || container.dataset.drawn) return;
-            container.dataset.drawn = "1";
-
-            // simple inline SVG bar chart for demo
-            const data = [120, 140, 160, 150, 170, 190];
-            const w = container.clientWidth || 800;
-            const h = 320;
-            const barW = Math.floor(w / data.length) - 10;
-            const max = Math.max(...data);
-            const svgNS = "http://www.w3.org/2000/svg";
-            const svg = document.createElementNS(svgNS, "svg");
-            svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
-            svg.setAttribute("width", "100%"); svg.setAttribute("height", h);
-
-            data.forEach((d, i) => {
-              const barH = (d / max) * (h - 40);
-              const rect = document.createElementNS(svgNS, "rect");
-              rect.setAttribute("x", i*(barW+10)+20);
-              rect.setAttribute("y", h - barH - 20);
-              rect.setAttribute("width", barW);
-              rect.setAttribute("height", barH);
-              rect.setAttribute("rx", 4);
-              rect.setAttribute("data-val", d);
-              rect.classList.add('bar');
-              rect.addEventListener('mouseenter', (ev) => {
-                const v = ev.target.getAttribute('data-val');
-                ev.target.setAttribute('opacity', 0.7);
-                tooltip.textContent = `Revenue: $${v}M`;
-                tooltip.style.display = 'block';
-              });
-              rect.addEventListener('mouseleave', (ev) => {
-                ev.target.setAttribute('opacity', 1);
-                tooltip.style.display = 'none';
-              });
-              svg.appendChild(rect);
-            });
-
-            const tooltip = document.createElement('div');
-            tooltip.style.position = 'absolute';
-            tooltip.style.padding = '6px 8px';
-            tooltip.style.background = '#222';
-            tooltip.style.color = 'white';
-            tooltip.style.borderRadius = '4px';
-            tooltip.style.fontSize = '0.85rem';
-            tooltip.style.display = 'none';
-            tooltip.style.pointerEvents = 'none';
-
-            container.style.position = 'relative';
-            container.appendChild(svg);
-            container.appendChild(tooltip);
-
-            // move tooltip with mouse
-            container.addEventListener('mousemove', e => {
-              tooltip.style.left = (e.offsetX + 12) + 'px';
-              tooltip.style.top = (e.offsetY - 12) + 'px';
-            });
-          }
-
-          // hook into Reveal events in the main script below
-        </script>
-
-        <aside class="notes">
-          Show revenue trend and highlight last two quarters. Mention drivers behind the rise.
-        </aside>
-      </section>
-
-      <!-- IFrame live demo slide -->
-      <section>
-        <h2>Live Demo (iframe)</h2>
-        <iframe data-src="https://example.com" style="width:90%;height:500px;border:1px solid #ddd" data-preload></iframe>
-        <aside class="notes">
-          This iframe can host dashboards or interactive prototypes. For GitHub Pages, point iframe to an allowed HTTPS URL.
-        </aside>
-      </section>
-
-      <!-- Closing -->
-      <section>
-        <h2>Questions & Next Steps</h2>
-        <ul>
-          <li class="fragment">Approve guidance update</li>
-          <li class="fragment">Finalize cost savings plan</li>
-          <li class="fragment">Prepare investor Q&A</li>
-        </ul>
-        <p>Contact: <a href="mailto:23f2000416@ds.study.iitm.ac.in">23f2000416@ds.study.iitm.ac.in</a></p>
-        <aside class="notes">
-          Invite questions, request stakeholder sign-off where needed.
+          Explain discounted cash flow model.
         </aside>
       </section>
 
     </div>
   </div>
 
-  <!-- Reveal core JS + plugins (CDN) -->
+  <!-- RevealJS core script -->
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.js"></script>
 
-  <!-- Plugins -->
-  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/markdown/markdown.esm.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/highlight/highlight.esm.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/math/math.esm.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/notes/notes.esm.js"></script>
-
-  <!-- Highlight.js (for extra language support) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+  <!-- Correct non-module plugins -->
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/markdown/markdown.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/highlight/highlight.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/math/math.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/notes/notes.js"></script>
 
   <script>
-    // Initialize Reveal
     Reveal.initialize({
       width: 1280,
       height: 720,
-      margin: 0.04,
       controls: true,
       progress: true,
       history: true,
-      transition: 'slide',
-      plugins: [ RevealMarkdown, RevealHighlight, RevealMath, RevealNotes ],
-      math: {
-        // configuration for KaTeX if needed
-        mathjax: { config: 'TeX-AMS_HTML-full' }
-      }
-    });
+      transition: "slide",
 
-    // Draw chart lazily when chart slide is shown
-    Reveal.on('slidechanged', event => {
-      if (event.currentSlide && event.currentSlide.id === 'chart-slide') {
-        try { drawMiniChart(); } catch (e) { console.warn(e); }
-      }
-
-      // lazy-load iframe (data-src -> src)
-      const iframes = event.currentSlide.querySelectorAll && event.currentSlide.querySelectorAll('iframe[data-src]');
-      if (iframes && iframes.length) {
-        iframes.forEach(f => {
-          if (!f.src) f.src = f.getAttribute('data-src');
-        });
-      }
-    });
-
-    // Also draw on initial load if starting on that slide
-    Reveal.on('ready', () => {
-      const s = Reveal.getCurrentSlide();
-      if (s && s.id === 'chart-slide') drawMiniChart();
+      plugins: [
+        RevealMarkdown,
+        RevealHighlight,
+        RevealMath.KaTeX,
+        RevealNotes
+      ]
     });
   </script>
 </body>
